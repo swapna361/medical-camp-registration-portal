@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, Response
 import sqlite3
 from datetime import datetime
 
@@ -54,9 +54,11 @@ def register():
         if not name or not age or not phone or not camp:
             flash("Please fill all required fields.", "error")
             return redirect(url_for("register"))
+
         if not age.isdigit() or int(age) < 1 or int(age) > 120:
             flash("Please enter a valid age.", "error")
             return redirect(url_for("register"))
+
         if not phone.isdigit() or len(phone) != 10:
             flash("Please enter a valid 10-digit mobile number.", "error")
             return redirect(url_for("register"))
@@ -68,6 +70,7 @@ def register():
         )
         conn.commit()
         conn.close()
+
         flash("Registration successful! Your medical camp seat has been confirmed.", "success")
         return redirect(url_for("register"))
 
@@ -75,11 +78,38 @@ def register():
 
 @app.route("/admin")
 def admin():
+    search = request.args.get("search", "").strip()
     conn = get_db_connection()
-    participants = conn.execute("SELECT * FROM registrations ORDER BY id DESC").fetchall()
+
+    if search:
+        participants = conn.execute("""
+            SELECT * FROM registrations
+            WHERE name LIKE ? OR phone LIKE ? OR camp LIKE ?
+            ORDER BY id DESC
+        """, (f"%{search}%", f"%{search}%", f"%{search}%")).fetchall()
+    else:
+        participants = conn.execute("SELECT * FROM registrations ORDER BY id DESC").fetchall()
+
     total = conn.execute("SELECT COUNT(*) AS count FROM registrations").fetchone()["count"]
     conn.close()
-    return render_template("admin.html", participants=participants, total=total)
+
+    return render_template("admin.html", participants=participants, total=total, search=search)
+
+@app.route("/download")
+def download():
+    conn = get_db_connection()
+    participants = conn.execute("SELECT * FROM registrations ORDER BY id DESC").fetchall()
+    conn.close()
+
+    csv_data = "ID,Name,Age,Phone,Email,Camp,Registered At\n"
+    for p in participants:
+        csv_data += f'{p["id"]},{p["name"]},{p["age"]},{p["phone"]},{p["email"]},{p["camp"]},{p["registered_at"]}\n'
+
+    return Response(
+        csv_data,
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=medical_camp_registrations.csv"}
+    )
 
 @app.route("/contact")
 def contact():
@@ -87,4 +117,4 @@ def contact():
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=TrN
+    app.run(debug=True)

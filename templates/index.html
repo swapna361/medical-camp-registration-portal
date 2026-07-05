@@ -1,2 +1,18 @@
-py app.py
+{% extends "base.html" %}
+{% block content %}
+<h1>Medical Camp Registration Portal</h1>
+<p>Welcome to the Medical Camp Registration Portal.</p>
+
+<a href="{{ url_for('register') }}">Register Now</a>
+
+<h2>Upcoming Camps</h2>
+{% for camp in camps %}
+<div>
+    <h3>{{ camp.name }}</h3>
+    <p>{{ camp.date }}</p>
+    <p>{{ camp.location }}</p>
+    <p>{{ camp.service }}</p>
+</div>
+{% endfor %}
+{% endblock %}
 
