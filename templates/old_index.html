@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">🏥 Community Healthcare Initiative</span>
+        <h1>Your Health, Our Priority</h1>
+        <p>
+            Register for upcoming health camps, free checkups, awareness programs,
+            and preventive healthcare services through a simple online portal.
+        </p>
+        <div class="hero-actions">
+            <a href="/register" class="btn">Register Now</a>
+            <a href="/camps" class="btn secondary">View Camps</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="grid stats">
+        <div class="stat-card"><h2>25+</h2><p>Doctors</p></div>
+        <div class="stat-card"><h2>15+</h2><p>Medical Camps</p></div>
+        <div class="stat-card"><h2>2000+</h2><p>Patients Served</p></div>
+        <div class="stat-card"><h2>100+</h2><p>Volunteers</p></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Why Choose Our Medical Camps?</h2>
+    <p class="section-subtitle">Simple, safe, and accessible healthcare support for everyone.</p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🩺</div>
+            <h3>Free Health Checkups</h3>
+            <p>Basic health screening and consultation by healthcare professionals.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💊</div>
+            <h3>Medical Guidance</h3>
+            <p>Health awareness, preventive care tips, and basic medical advice.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Community Care</h3>
+            <p>Helping people access healthcare support through organized camps.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>Easy Registration</h3>
+            <p>Register online and help organizers manage participant details easily.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section soft">
+    <h2>Medical Services</h2>
+    <div class="grid">
+        <div class="service">🫀 General Health</div>
+        <div class="service">👁 Eye Screening</div>
+        <div class="service">🦷 Dental Care</div>
+        <div class="service">🩸 Blood Donation</div>
+        <div class="service">💉 Vaccination</div>
+        <div class="service">👨‍⚕️ Physician Support</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Upcoming Medical Camps</h2>
+    <p class="section-subtitle">Choose a camp and complete your registration in a few clicks.</p>
+
+    <div class="grid">
+        {% for camp in camps %}
+        <div class="card">
+            <h3>{{ camp.name }}</h3>
+            <p><b>📅 Date:</b> {{ camp.date }}</p>
+            <p><b>📍 Location:</b> {{ camp.location }}</p>
+            <a href="/register" class="btn small">Register</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Meet Our Doctors</h2>
+    <div class="grid">
+        <div class="doctor-card">
+            <div class="doctor-img">👨‍⚕️</div>
+            <h3>Dr. Ramesh</h3>
+            <p>General Physician</p>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-img">👩‍⚕️</div>
+            <h3>Dr. Priya</h3>
+            <p>Dental Specialist</p>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-img">👨‍⚕️</div>
+            <h3>Dr. Arjun</h3>
+            <p>Eye Specialist</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to Register?</h2>
+    <p>Secure your place in an upcoming medical camp today.</p>
+    <a href="/register" class="btn secondary">Start Registration</a>
+</section>
+{% endblock %}

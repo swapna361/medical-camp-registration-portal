@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Monitor participant registrations and camp activity.</p>
+</section>
+
+<section class="section">
+    <div class="grid stats">
+        <div class="stat-card"><h2>{{ total }}</h2><p>Total Registrations</p></div>
+        <div class="stat-card"><h2>4</h2><p>Active Camps</p></div>
+        <div class="stat-card"><h2>SQLite</h2><p>Data Storage</p></div>
+    </div>
+
+    {% if participants %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>👤 Name</th><th>🎂 Age</th><th>📱 Phone</th><th>📧 Email</th><th>🏥 Camp</th><th>📅 Registered On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in participants %}
+                <tr>
+                    <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.age }}</td><td>{{ p.phone }}</td><td>{{ p.email or "-" }}</td><td>{{ p.camp }}</td><td>{{ p.registered_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card center"><h2>No registrations yet.</h2><p>Participants who register through the portal will appear here.</p></div>
+    {% endif %}
+</section>
+{% endblock %}

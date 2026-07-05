@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <h1>Available Medical Camps</h1>
+    <p>Explore upcoming camps and register for the camp that suits your needs.</p>
+</section>
+
+<section class="section">
+    <div class="grid">
+        {% for camp in camps %}
+        <div class="card camp-card">
+            <span class="badge">Upcoming Camp</span>
+            <h3>🩺 {{ camp.name }}</h3>
+            <p><strong>📅 Date:</strong> {{ camp.date }}</p>
+            <p><strong>📍 Location:</strong> {{ camp.location }}</p>
+            <p><strong>✅ Services:</strong> {{ camp.service }}</p>
+            <p>This camp provides basic screening, awareness support, and medical guidance for participants.</p>
+            <a class="btn small" href="/register">Register Now</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

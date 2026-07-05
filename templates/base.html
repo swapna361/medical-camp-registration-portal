@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Camp Registration Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">🏥 MedCamp Portal</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/camps">Camps</a>
+        <a href="/register">Register</a>
+        <a href="/admin">Admin</a>
+        <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="message-box">
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>🏥 Medical Camp Registration Portal</h2>
+            <p>Making healthcare access simple, organized, and community-friendly.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/camps">Camps</a>
+            <a href="/register">Register</a>
+            <a href="/contact">Contact</a>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>📍 Puducherry, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>📧 medicalcamp@example.com</p>
+        </div>
+    </div>
+    <p class="copyright">© 2026 Medical Camp Registration Portal | Developed by Pathlavath Swapna</p>
+</footer>
+</body>
+</html>
